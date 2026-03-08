@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Break the Bias | International Women's Day</title>
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Floating Celebration Animation -->
+    <div class="floating-emojis">
+        <span>🌸</span><span>💐</span><span>🌺</span><span>🌷</span><span>🌹</span>
+        <span>💖</span><span>✨</span><span>🌟</span><span>🎀</span><span>💕</span>
+    </div>
+
+    <!-- Sticky Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">Break the Bias</div>
+            <div class="nav-links">
+                <a href="#challenge">Challenge</a>
+                <a href="#pioneers">Pioneers</a>
+                <a href="#community">Community</a>
+                <a href="#share">Share Story</a>
+            </div>
+            <div class="nav-actions">
+                <input type="text" id="searchInput" placeholder="Search bias..." onkeyup="searchBias()">
+                <button onclick="toggleTheme()" class="theme-btn">🌙</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Live Ticker -->
+    <div class="ticker-wrap">
+        <div class="ticker">
+            <div class="ticker__item">🏏 LIVE: Women's T20 World Cup - India vs Australia</div>
+            <div class="ticker__item">🌍 Women Leading Peace Initiatives in Conflict Zones</div>
+            <div class="ticker__item">🚀 Women in Tech: Breaking Barriers Globally</div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <header class="hero" data-aos="fade-up">
+        <div class="hero-content">
+            <h1>Break the Bias</h1>
+            <p>Challenging gender stereotypes and celebrating women's achievements.</p>
+            <div class="scroll-down">↓</div>
+        </div>
+    </header>
+
+    <!-- Analytics Section -->
+    <section class="analytics-section" data-aos="fade-up">
+        <div class="analytics-container">
+            <div class="analytics-card">
+                <h3>📊 Biases Challenged</h3>
+                <span id="analytics-bias">0</span>
+            </div>
+            <div class="analytics-card">
+                <h3>📝 Stories Shared</h3>
+                <span id="analytics-stories">0</span>
+            </div>
+            <div class="analytics-card">
+                <h3>👩 Women Leaders</h3>
+                <span id="analytics-leaders">10</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quote Section -->
+    <section class="quote" data-aos="fade-up">
+        <h2>Women Empowerment Quote</h2>
+        <p>"There is no limit to what we, as women, can accomplish." – Michelle Obama</p>
+    </section>
+
+    <!-- Bias Counter & Progress Bar -->
+    <section class="stats-section" data-aos="fade-up">
+        <div class="stats-container">
+            <div class="stat-box">
+                <h3>Biases Challenged</h3>
+                <span id="biasCount">0</span>
+            </div>
+            <div class="stat-box">
+                <h3>Awareness Progress</h3>
+                <div class="progress-bar">
+                    <div id="progressBar" class="progress-fill"></div>
+                </div>
+                <span id="progressText">0%</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Category Filter & Search -->
+    <section class="filter-section" data-aos="fade-up">
+        <select id="categoryFilter" onchange="filterBias(this.value)">
+            <option value="all">All Categories</option>
+            <option value="workplace">Workplace</option>
+            <option value="education">Education</option>
+            <option value="leadership">Leadership</option>
+            <option value="society">Society</option>
+        </select>
+        <button onclick="showFact()" class="btn-fact">💡 Did You Know?</button>
+    </section>
+
+    <!-- Main Container -->
+    <main class="container">
+        
+        <!-- Section 1: Challenge the Bias -->
+        <section class="section" id="challenge" data-aos="fade-up">
+            <h2 class="section-title">Challenge the Bias</h2>
+            <p class="section-subtitle">Click the button to reveal the truth.</p>
+            <div id="challenge-grid" class="card-grid">
+                <!-- Cards injected via JS -->
+            </div>
+        </section>
+
+        <!-- Section 2: Women Who Changed the World (Pioneers) -->
+        <section class="section" id="pioneers" data-aos="fade-up">
+            <h2 class="section-title">Women Who Changed the World</h2>
+            <p class="section-subtitle">Meet the pioneers who broke barriers.</p>
+            <div id="pioneers-grid" class="card-grid">
+                <!-- Pioneers injected via JS -->
+            </div>
+        </section>
+
+        <!-- Section 3: Share Your Story (Form) -->
+        <section class="section" id="share" data-aos="fade-up">
+            <h2 class="section-title">Share Your Story</h2>
+            <div class="form-container">
+                <form id="bias-form">
+                    <div class="input-group">
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" placeholder="Jane Doe" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="bias">The Bias You Faced</label>
+                        <input type="text" id="bias" placeholder="e.g., You're too emotional" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="reality">The Reality / Message</label>
+                        <textarea id="reality" rows="3" placeholder="e.g., Emotions make us empathetic leaders." required></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit">Post to Wall</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Section 4: Community Bias Wall -->
+        <section class="section" id="community" data-aos="fade-up">
+            <h2 class="section-title">Community Wall</h2>
+            <div id="community-wall" class="card-grid">
+                <!-- User submissions injected via JS -->
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 Break the Bias | International Women's Day Initiative</p>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <!-- AOS Library -->
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
